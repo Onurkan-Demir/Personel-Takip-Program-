@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Jant - Personel Yönetim Sistemi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Lüks Jant & Geometrik Arkaplan Süslemeleri -->
+    <div class="bg-wheel bg-wheel-1">
+        <div class="wheel-spoke"></div>
+        <div class="wheel-spoke"></div>
+        <div class="wheel-spoke"></div>
+        <div class="wheel-spoke"></div>
+    </div>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-container active">
+        <div class="login-box glass-panel">
+            <div class="login-logo">
+                <div class="logo-icon"><i class="fa-solid fa-dharmachakra"></i></div>
+                <h1>CMS<span>JANT</span></h1>
+                <p>Premium Personel Yönetimi</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Kullanıcı Adı" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Şifre" required>
+                    <button type="button" class="btn-toggle-pass" id="toggle-password" tabindex="-1">
+                        <i class="fa-solid fa-eye" id="toggle-pass-icon"></i>
+                    </button>
+                </div>
+                <p id="login-error" class="error-text"></p>
+                <button type="submit" class="btn-primary">
+                    <span>Sisteme Giriş Yap</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>&copy; 2026 CMS Jant Sanayi ve Ticaret A.Ş.</p>
+                <p class="hint">Demo Girişi: admin / cms123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-dharmachakra spin-icon"></i>
+                <h2>CMS<span>JANT</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li data-target="dashboard-view"><i class="fa-solid fa-chart-pie"></i> Ana Panel</li>
+                    <li data-target="personnel-view"><i class="fa-solid fa-users"></i> Personeller</li>
+                    <li data-target="departments-view"><i class="fa-solid fa-building"></i> Departmanlar</li>
+                    <li data-target="leave-view"><i class="fa-solid fa-calendar-day"></i> İzin Yönetimi</li>
+                    <li data-target="bonus-view"><i class="fa-solid fa-gift"></i> İkramiyeler</li>
+                    <li data-target="announcement-view"><i class="fa-solid fa-bullhorn"></i> İK Duyuruları</li>
+                    <li data-target="shift-view"><i class="fa-solid fa-repeat"></i> Vardiya Listesi</li>
+                    <li data-target="duty-view"><i class="fa-solid fa-shield-halved"></i> Nöbetçi Listesi</li>
+                    <li data-target="attendance-view"><i class="fa-solid fa-clock"></i> Giriş/Çıkış Takip</li>
+                    <li data-target="salary-view"><i class="fa-solid fa-wallet"></i> Maaş Hesaplama</li>
+                    <li data-target="reports-view"><i class="fa-solid fa-chart-bar"></i> Raporlar</li>
+                    <li data-target="dbviewer-view"><i class="fa-solid fa-database"></i> Veritabanı</li>
+                    <li data-target="settings-view"><i class="fa-solid fa-gear"></i> Sistem Ayarları</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="info">
+                        <span class="name">Yönetici</span>
+                        <span class="role">Sistem Admini</span>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-logout" title="Çıkış Yap"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar glass-panel">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                    <div class="topbar-title">
+                        <h2 id="current-page-title">Ana Panel</h2>
+                    </div>
+                </div>
+                <div class="topbar-widgets">
+                    <div class="live-clock" id="live-clock">
+                        <div class="clock-icon"><i class="fa-regular fa-clock"></i></div>
+                        <span id="clock-display">00:00:00</span>
+                    </div>
+                    <div class="live-date" id="live-date">17 Mart 2026</div>
+                </div>
+            </header>
+
+            <!-- Views -->
+            <div class="views-wrapper">
+                
+                <!-- Dashboard View -->
+                <section id="dashboard-view" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-total-personnel">0</h3>
+                                <p>Toplam Personel</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon highlight"><i class="fa-solid fa-door-open"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-active-today">0</h3>
+                                <p>Bugün Giriş Yapan</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-building-user"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-departments">0</h3>
+                                <p>Aktif Departman</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row">
+                        <div class="recent-activity glass-panel">
+                            <div class="panel-header">
+                                <h3>Son Hareketler</h3>
+                                <button class="btn-sm" id="btn-refresh-dashboard"><i class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div class="activity-list" id="dashboard-activity-list">
+                                <!-- Dinamik Hareketler -->
+                                <p class="empty-state">Henüz hareket bulunmuyor.</p>
+                            </div>
+                        </div>
+                        <div class="calendar-widget glass-panel">
+                            <div class="panel-header">
+                                <h3>Takvim</h3>
+                            </div>
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <button id="prev-month"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <h4 id="calendar-month-year">Mart 2026</h4>
+                                    <button id="next-month"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                                <div class="calendar-weekdays">
+                                    <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+                                </div>
+                                <div class="calendar-days" id="calendar-days">
+                                    <!-- Dinamik Günler -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Personnel View -->
+                <section id="personnel-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <div class="header-info">
+                            <h3>Personel Listesi</h3>
+                            <p>Toplam <span id="personnel-count-badge">0</span> kayıtlı personel bulunmaktadır.</p>
+                        </div>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="search-personnel" placeholder="İsim veya departman ara...">
+                            </div>
+                            <button class="btn-primary" onclick="openModal('add-personnel-modal')">
+                                <i class="fa-solid fa-user-plus"></i> Yeni Personel Ekle
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container glass-panel mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ad Soyad</th>
+                                    <th>Departman</th>
+                                    <th>Maaş/Saat</th>
+                                    <th>Kayıt Tarihi</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="personnel-table-body">
+                                <!-- Dinamik Veriler -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Leave View -->
+                <section id="leave-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3>İzin Yönetimi</h3>
+                        <button class="btn-primary" onclick="openModal('add-leave-modal')">
+                            <i class="fa-solid fa-plus"></i> Yeni İzin Tanımla
+                        </button>
+                    </div>
+                    <div class="data-table-container glass-panel mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Personel</th>
+                                    <th>Tür</th>
+                                    <th>Başlangıç</th>
+                                    <th>Bitiş</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leave-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Bonus View -->
+                <section id="bonus-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3>Personel İkramiyeleri</h3>
+                        <button class="btn-primary" onclick="openModal('add-bonus-modal')">
+                            <i class="fa-solid fa-plus"></i> İkramiye Tanımla
+                        </button>
+                    </div>
+                    <div class="data-table-container glass-panel mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Personel</th>
+                                    <th>Tutar (₺)</th>
+                                    <th>Tarih</th>
+                                    <th>Açıklama</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bonus-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Announcement View -->
+                <section id="announcement-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3>İK Duyuruları</h3>
+                        <button class="btn-primary" onclick="openModal('add-announcement-modal')">
+                            <i class="fa-solid fa-plus"></i> Yeni Duyuru Yayınla
+                        </button>
+                    </div>
+                    <div class="announcements-grid mt-4" id="announcements-container">
+                        <!-- Dinamik Duyurular -->
+                    </div>
+                </section>
+
+                <!-- Shift View -->
+                <section id="shift-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3>Vardiya Listesi</h3>
+                        <button class="btn-primary" onclick="openModal('add-shift-modal')">
+                            <i class="fa-solid fa-plus"></i> Vardiya Ekle
+                        </button>
+                    </div>
+                    <div class="data-table-container glass-panel mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Personel</th>
+                                    <th>Vardiya Türü</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shift-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Duty View -->
+                <section id="duty-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3>Nöbetçi Listesi</h3>
+                        <button class="btn-primary" onclick="openModal('add-duty-modal')">
+                            <i class="fa-solid fa-plus"></i> Nöbet Tanımla
+                        </button>
+                    </div>
+                    <div class="data-table-container glass-panel mt-4">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Personel</th>
+                                    <th>Konum / Bölge</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="duty-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Attendance View (Giriş Çıkış) -->
+                <section id="attendance-view" class="view-section">
+                    <div class="attendance-controls glass-panel">
+                        <div class="control-group">
+                            <label for="att-personnel-select">Personel Seçiniz</label>
+                            <select id="att-personnel-select" class="styled-select">
+                                <option value="">-- Personel Seçin --</option>
+                            </select>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-success" id="btn-clock-in">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> İşe Giriş (Mesai Başla)
+                            </button>
+                            <button class="btn-danger" id="btn-clock-out">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> İşten Çıkış (Paydos)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="data-table-container glass-panel mt-4">
+                        <div class="panel-header mb-3">
+                            <h3>Tüm Giriş/Çıkış Logları</h3>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Saat</th>
+                                    <th>Personel</th>
+                                    <th>Departman</th>
+                                    <th>İşlem Tipi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-table-body">
+                                <!-- Dinamik Loglar -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Salary View -->
+                <section id="salary-view" class="view-section">
+                    <div class="salary-calculator glass-panel">
+                        <h3>Maaş / Hakediş Hesaplama</h3>
+                        <p class="subtitle">Seçili tarih aralığında personelin giriş-çıkış saatleri hesaplanarak toplam çalışma saati ve maaş bulunur.</p>
+                        
+                        <div class="calc-form">
+                            <div class="form-group">
+                                <label>Personel</label>
+                                <select id="salary-personnel-select" class="styled-select">
+                                    <option value="">-- Personel Seçin --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Başlangıç Tarihi</label>
+                                <input type="date" id="salary-start-date" class="styled-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Bitiş Tarihi</label>
+                                <input type="date" id="salary-end-date" class="styled-input">
+                            </div>
+                            <div class="form-group align-bottom">
+                                <button class="btn-primary" id="btn-calculate-salary">
+                                    <i class="fa-solid fa-calculator"></i> Hesapla
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="salary-result-card" class="salary-result glass-panel hidden mt-4">
+                        <div class="result-header">
+                            <div class="person-info">
+                                <h2 id="res-name">Personel Adı</h2>
+                                <p id="res-dept">Departman</p>
+                            </div>
+                            <div class="rate-info">
+                                <span>Saatlik Ücret:</span>
+                                <strong id="res-rate">0 ₺</strong>
+                            </div>
+                        </div>
+                        <div class="result-body">
+                            <div class="res-stat">
+                                <span class="label">Dönem</span>
+                                <span class="value" id="res-period">-</span>
+                            </div>
+                            <div class="res-stat">
+                                <span class="label">Toplam Çalışma</span>
+                                <span class="value" id="res-hours">0 Saat 0 Dk</span>
+                            </div>
+                            <div class="res-stat total-pay">
+                                <span class="label">Tahakkuk Eden Tutar</span>
+                                <span class="value highlight-text" id="res-total">0.00 ₺</span>
+                            </div>
+                        </div>
+                        <div class="result-footer mt-4" style="display:flex; justify-content:flex-end;">
+                            <button class="btn-primary" onclick="window.print()">
+                                <i class="fa-solid fa-print"></i> Bordroyu Yazdır / PDF Kaydet
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Departments View -->
+                <section id="departments-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <div class="header-info">
+                            <h3>Departman Yönetimi</h3>
+                            <p>Toplam <span id="dept-count-badge">0</span> departman tanımlıdır.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openModal('add-dept-modal')">
+                            <i class="fa-solid fa-plus"></i> Yeni Departman
+                        </button>
+                    </div>
+                    <div class="departments-grid mt-4" id="departments-grid">
+                        <!-- Dinamik Departman Kartları -->
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="reports-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <h3><i class="fa-solid fa-chart-bar" style="color:var(--clr-primary-cms); margin-right:.5rem;"></i>Kapsamlı Raporlar</h3>
+                        <button class="btn-primary" onclick="generateReports()">
+                            <i class="fa-solid fa-rotate-right"></i> Raporu Yenile
+                        </button>
+                    </div>
+
+                    <!-- Report Summary Cards -->
+                    <div class="stats-grid mt-4">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-personnel">0</h3><p>Toplam Personel</p></div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon highlight"><i class="fa-solid fa-building"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-depts">0</h3><p>Toplam Departman</p></div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-logs">0</h3><p>Toplam Giriş/Çıkış Logu</p></div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-leaves">0</h3><p>Toplam İzin Kaydı</p></div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-bonuses">0 ₺</h3><p>Toplam İkramiye</p></div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="stat-details"><h3 id="rpt-total-duties">0</h3><p>Toplam Nöbet Kaydı</p></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row mt-4">
+                        <!-- Dept Distribution Chart -->
+                        <div class="glass-panel" style="flex:1.2; padding:1.5rem;">
+                            <h4 style="margin-bottom:1.2rem; color:var(--clr-primary-cms);">Departman Personel Dağılımı</h4>
+                            <div id="rpt-dept-bars" class="dept-bars-container">
+                                <!-- Dinamik Bar Chart -->
+                            </div>
+                        </div>
+                        <!-- Leave Type Breakdown -->
+                        <div class="glass-panel" style="flex:1; padding:1.5rem;">
+                            <h4 style="margin-bottom:1.2rem; color:var(--clr-primary-cms);">İzin Türü Dağılımı</h4>
+                            <div id="rpt-leave-breakdown" class="dept-bars-container">
+                                <!-- Dinamik -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Employees (Most active) -->
+                    <div class="glass-panel mt-4" style="padding:1.5rem;">
+                        <h4 style="margin-bottom:1.2rem; color:var(--clr-primary-cms);">En Aktif Personeller (Giriş/Çıkış Kaydı)</h4>
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead><tr><th>#</th><th>Personel</th><th>Departman</th><th>Toplam Kayıt</th><th>Durum</th></tr></thead>
+                                <tbody id="rpt-top-employees"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DB Viewer View -->
+                <section id="dbviewer-view" class="view-section">
+                    <div class="panel-header glass-panel">
+                        <div class="header-info">
+                            <h3><i class="fa-solid fa-database" style="color:var(--clr-primary-cms); margin-right:.5rem;"></i>Veritabanı Görüntüleyici</h3>
+                            <p>IndexedDB'deki tüm verilerini buradan görüntüleyebilirsin.</p>
+                        </div>
+                        <button class="btn-primary" id="btn-db-refresh">
+                            <i class="fa-solid fa-rotate-right"></i> Yenile
+                        </button>
+                    </div>
+
+                    <!-- Store Tabs -->
+                    <div class="db-tabs glass-panel mt-4">
+                        <button class="db-tab active" data-store="personnel"     onclick="renderDBViewer('personnel')"><i class="fa-solid fa-users"></i> Personeller</button>
+                        <button class="db-tab"        data-store="departments"   onclick="renderDBViewer('departments')"><i class="fa-solid fa-building"></i> Departmanlar</button>
+                        <button class="db-tab"        data-store="logs"          onclick="renderDBViewer('logs')"><i class="fa-solid fa-clock"></i> Giriş/Çıkış</button>
+                        <button class="db-tab"        data-store="leaves"        onclick="renderDBViewer('leaves')"><i class="fa-solid fa-calendar-day"></i> İzinler</button>
+                        <button class="db-tab"        data-store="bonuses"       onclick="renderDBViewer('bonuses')"><i class="fa-solid fa-gift"></i> İkramiyeler</button>
+                        <button class="db-tab"        data-store="announcements" onclick="renderDBViewer('announcements')"><i class="fa-solid fa-bullhorn"></i> Duyurular</button>
+                        <button class="db-tab"        data-store="shifts"        onclick="renderDBViewer('shifts')"><i class="fa-solid fa-repeat"></i> Vardiyalar</button>
+                        <button class="db-tab"        data-store="duties"        onclick="renderDBViewer('duties')"><i class="fa-solid fa-shield-halved"></i> Nöbetler</button>
+                    </div>
+
+                    <!-- Record count + search -->
+                    <div style="display:flex; align-items:center; gap:1rem; margin:1rem 0;">
+                        <span id="db-record-count" style="background:var(--clr-primary-glow); border:1px solid var(--clr-primary-cms); border-radius:8px; padding:.3rem 1rem; font-weight:700; color:var(--clr-primary-cms);">0 Kayıt</span>
+                        <div class="search-box" style="flex:1; max-width:360px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="db-search" placeholder="Kayıtlarda ara..." oninput="filterDBTable()">
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="data-table-container glass-panel">
+                        <table class="data-table" id="db-table">
+                            <thead id="db-thead"></thead>
+                            <tbody id="db-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings View -->
+                <section id="settings-view" class="view-section">
+
+                    <div class="settings-card glass-panel">
+                        <h3>Veri Yönetimi</h3>
+                        <p class="text-muted mb-4">Uygulama verileri tarayıcınızın belleğinde (LocalStorage) tutulmaktadır. Sistemi sıfırlamak için aşağıdaki butonu kullanabilirsiniz.</p>
+                        
+                        <div class="danger-zone">
+                            <div class="danger-info">
+                                <h4>Tüm Verileri Temizle</h4>
+                                <p>Tüm personeller, giriş çıkış logları ve departman verileri kalıcı olarak silinecektir!</p>
+                            </div>
+                            <button id="btn-clear-data" class="btn-danger outline">
+                                <i class="fa-solid fa-trash-can"></i> Sistemi Sıfırla
+                            </button>
+                        </div>
+                        
+                        <hr class="divider">
+                        
+                        <div class="app-info">
+                            <h4>Yazılım Hakkında</h4>
+                            <p><strong>Sürüm:</strong> 1.0.0 Modern Lüks</p>
+                            <p><strong>Lisans:</strong> CMS Jant A.Ş. Özel Tasarım</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Add Personnel Modal -->
+    <div id="add-personnel-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Yeni Personel Ekle</h3>
+                <button class="close-modal" onclick="closeModal('add-personnel-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-personnel-form">
+                    <div class="form-group mb-3">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="new-name" class="styled-input" required placeholder="Örn: Onur Yılmaz">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Departman</label>
+                        <select id="new-dept" class="styled-select" required>
+                            <!-- Dinamik olarak doldurulacak -->
+                        </select>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Saatlik Ücret (₺)</label>
+                        <input type="number" id="new-rate" class="styled-input" required min="1" step="0.01" placeholder="Örn: 250">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Personeli Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Personnel Modal -->
+    <div id="edit-personnel-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Personel Düzenle (Zam & Terfi)</h3>
+                <button class="close-modal" onclick="closeModal('edit-personnel-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-personnel-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group mb-3">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="edit-name" class="styled-input" required disabled>
+                        <small class="text-muted">Personel adı güvenliği gereği değiştirilemez.</small>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Yeni Departman</label>
+                        <select id="edit-dept" class="styled-select" required>
+                            <!-- Dinamik olarak doldurulacak -->
+                        </select>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Yeni Saatlik Ücret (₺)</label>
+                        <input type="number" id="edit-rate" class="styled-input" required min="1" step="0.01">
+                    </div>
+                    <button type="submit" class="btn-primary w-100"><i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW MODALS -->
+    <div id="add-leave-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Yeni İzin Kaydı</h3>
+                <button class="close-modal" onclick="closeModal('add-leave-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-leave-form">
+                    <div class="form-group mb-3">
+                        <label>Personel</label>
+                        <select id="leave-personnel-select" class="styled-select" required></select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>İzin Türü</label>
+                        <select id="leave-type" class="styled-select" required>
+                            <option value="Yıllık İzin">Yıllık İzin</option>
+                            <option value="Raporlu">Raporlu</option>
+                            <option value="Ücretsiz İzin">Ücretsiz İzin</option>
+                            <option value="Evlilik İzni">Evlilik İzni</option>
+                            <option value="Doğum İzni">Doğum İzni</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Başlangıç Tarihi</label>
+                        <input type="date" id="leave-start" class="styled-input" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Bitiş Tarihi</label>
+                        <input type="date" id="leave-end" class="styled-input" required>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">İzin Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-bonus-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>İkramiye Tanımla</h3>
+                <button class="close-modal" onclick="closeModal('add-bonus-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-bonus-form">
+                    <div class="form-group mb-3">
+                        <label>Personel</label>
+                        <select id="bonus-personnel-select" class="styled-select" required></select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>İkramiye Tutarı (₺)</label>
+                        <input type="number" id="bonus-amount" class="styled-input" required min="1" step="0.01">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Açıklama / Sebep</label>
+                        <input type="text" id="bonus-reason" class="styled-input" required placeholder="Örn: Performans Primi">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">İkramiyeyi Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-announcement-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Yeni Duyuru Yayınla</h3>
+                <button class="close-modal" onclick="closeModal('add-announcement-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-announcement-form">
+                    <div class="form-group mb-3">
+                        <label>Duyuru Başlığı</label>
+                        <input type="text" id="ann-title" class="styled-input" required placeholder="Duyuru başlığını girin...">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Duyuru Türü</label>
+                        <select id="ann-type" class="styled-select" required>
+                            <option value="Genel">Genel</option>
+                            <option value="Önemli">Önemli</option>
+                            <option value="Etkinlik">Etkinlik</option>
+                            <option value="Uyarı">Uyarı</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>İçerik</label>
+                        <textarea id="ann-content" class="styled-input" required rows="4" placeholder="Duyuru içeriğini yazın..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Duyuruyu Yayınla</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-shift-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Vardiya Tanımla</h3>
+                <button class="close-modal" onclick="closeModal('add-shift-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-shift-form">
+                    <div class="form-group mb-3">
+                        <label>Personel</label>
+                        <select id="shift-personnel-select" class="styled-select" required></select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Tarih</label>
+                        <input type="date" id="shift-date" class="styled-input" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Vardiya Türü</label>
+                        <select id="shift-type" class="styled-select" required>
+                            <option value="Normal (08:00 - 18:00)">Normal (08:00 - 18:00)</option>
+                            <option value="Gece (20:00 - 06:00)">Gece (20:00 - 06:00)</option>
+                            <option value="Haftasonu">Haftasonu</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Vardiyayı Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-duty-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Nöbet Kaydı</h3>
+                <button class="close-modal" onclick="closeModal('add-duty-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-duty-form">
+                    <div class="form-group mb-3">
+                        <label>Personel</label>
+                        <select id="duty-personnel-select" class="styled-select" required></select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Nöbet Tarihi</label>
+                        <input type="date" id="duty-date" class="styled-input" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Konum / Bölge</label>
+                        <input type="text" id="duty-location" class="styled-input" required placeholder="Örn: A Kapısı, Depo-1">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Nöbeti Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Department Modal -->
+    <div id="add-dept-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Yeni Departman Ekle</h3>
+                <button class="close-modal" onclick="closeModal('add-dept-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-dept-form">
+                    <div class="form-group mb-3">
+                        <label>Departman Adı</label>
+                        <input type="text" id="dept-name" class="styled-input" required placeholder="Örn: Finans, Satış...">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Departman Kodu</label>
+                        <input type="text" id="dept-code" class="styled-input" required placeholder="Örn: FIN, SAT" maxlength="5" style="text-transform:uppercase">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Departman Rengi</label>
+                        <input type="color" id="dept-color" class="styled-input" value="#b8860b" style="height:45px; padding:4px;">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Açıklama</label>
+                        <textarea id="dept-desc" class="styled-input" rows="2" placeholder="Departman hakkında kısa açıklama..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Departmanı Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
